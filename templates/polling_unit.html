@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Q1 - Polling Unit Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 0 15px; line-height: 1.5; }
+        nav { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ccc; }
+        nav a { margin-right: 12px; text-decoration: none; font-weight: bold; }
+        select, button { padding: 6px 10px; font-size: 15px; }
+        table { border-collapse: collapse; margin-top: 15px; min-width: 320px; }
+        th, td { border: 1px solid #999; padding: 8px 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Q1: Polling Unit</a>
+        <a href="/lga">Q2: LGA Totals</a>
+        <a href="/new-pu">Q3: New Polling Unit</a>
+    </nav>
+
+    <h1>Question 1: Individual Polling Unit Results</h1>
+
+    <form method="POST">
+        <label for="pu">Select Polling Unit:</label>
+        <select id="pu" name="polling_unit_uniqueid">
+            {% for pu in polling_units %}
+                <option value="{{ pu[0] }}">{{ pu[1] }} (ID: {{ pu[0] }})</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Show Results</button>
+    </form>
+
+    {% if results %}
+        <h2>Results for {{ results[0][0] }}</h2>
+        <table>
+            <tr>
+                <th>Party</th>
+                <th>Score</th>
+            </tr>
+            {% for row in results %}
+                <tr>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% elif submitted %}
+        <p>No party results found for this polling unit. Try picking another one.</p>
+    {% endif %}
+</body>
+</html>

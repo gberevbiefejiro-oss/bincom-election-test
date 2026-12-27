@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Q2 - LGA Summed Results</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 0 15px; line-height: 1.5; }
+        nav { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ccc; }
+        nav a { margin-right: 12px; text-decoration: none; font-weight: bold; }
+        select, button { padding: 6px 10px; font-size: 15px; }
+        table { border-collapse: collapse; margin-top: 15px; min-width: 320px; }
+        th, td { border: 1px solid #999; padding: 8px 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .summary { margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Q1: Polling Unit</a>
+        <a href="/lga">Q2: LGA Totals</a>
+        <a href="/new-pu">Q3: New Polling Unit</a>
+    </nav>
+
+    <h1>Question 2: Summed Polling Unit Results by LGA</h1>
+
+    <form method="POST">
+        <label for="lga">Select Local Government (LGA):</label>
+        <select id="lga" name="lga_id">
+            {% for lga in lgas %}
+                <option value="{{ lga[0] }}">{{ lga[1] }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Calculate Totals</button>
+    </form>
+
+    {% if party_totals %}
+        <h2>Summed Totals Across Polling Units</h2>
+        <table>
+            <tr>
+                <th>Party</th>
+                <th>Total Score</th>
+            </tr>
+            {% for row in party_totals %}
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+
+        <div class="summary">
+            <p><strong>Grand Total (Summed from Polling Units):</strong> {{ grand_total }}</p>
+            <p><strong>Announced LGA Table Sum (Comparison):</strong> {{ announced_lga_total if announced_lga_total is not none else "N/A" }}</p>
+        </div>
+    {% endif %}
+</body>
+</html>

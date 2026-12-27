@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Q3 - Add New Polling Unit</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 760px; margin: 30px auto; padding: 0 15px; line-height: 1.5; }
+        nav { margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ccc; }
+        nav a { margin-right: 12px; text-decoration: none; font-weight: bold; }
+        .field { margin-bottom: 12px; }
+        label { display: inline-block; width: 180px; font-weight: bold; }
+        select, input, button { padding: 6px 10px; font-size: 15px; }
+        .notice { padding: 10px; background-color: #eef8ee; border: 1px solid #7ab87a; margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/">Q1: Polling Unit</a>
+        <a href="/lga">Q2: LGA Totals</a>
+        <a href="/new-pu">Q3: New Polling Unit</a>
+    </nav>
+
+    <h1>Question 3: Store Results for All Parties (New Polling Unit)</h1>
+
+    {% if message %}
+        <div class="notice"><strong>{{ message }}</strong></div>
+    {% endif %}
+
+    <form method="POST">
+        <div class="field">
+            <label for="pu_name">Polling Unit Name:</label>
+            <input id="pu_name" type="text" name="polling_unit_name" required>
+        </div>
+
+        <div class="field">
+            <label for="pu_num">Polling Unit Number:</label>
+            <input id="pu_num" type="text" name="polling_unit_number" required>
+        </div>
+
+        <div class="field">
+            <label for="lga">LGA:</label>
+            <select id="lga" name="lga_id">
+                {% for lga in lgas %}
+                    <option value="{{ lga[0] }}">{{ lga[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="ward">Ward:</label>
+            <select id="ward" name="ward_id">
+                {% for ward in wards %}
+                    <option value="{{ ward[0] }}">{{ ward[1] }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="entered_by">Entered By:</label>
+            <input id="entered_by" type="text" name="entered_by" value="candidate">
+        </div>
+
+        <h3>Party Scores</h3>
+        {% for party in parties %}
+            <div class="field">
+                <label for="score_{{ party }}">{{ party }}:</label>
+                <input id="score_{{ party }}" type="number" name="score_{{ party }}" value="0" min="0" required>
+            </div>
+        {% endfor %}
+
+        <button type="submit">Save New Polling Unit & Results</button>
+    </form>
+</body>
+</html>
